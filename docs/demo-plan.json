@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "budget_bytes": 6000,
+  "pack_bytes": 323,
+  "selected": [
+    {
+      "path": "session.py",
+      "sha256": "786927e235f9481b378169acdce4863fcf0b9b449398db0adb765c223fd8d96d",
+      "score": 6,
+      "reason": "path match, content match",
+      "bytes": 69
+    },
+    {
+      "path": "README.md",
+      "sha256": "6455cf4c7f687469119f37942dae1f09a9efec1e48788c21adb1963ed5611d0c",
+      "score": 4,
+      "reason": "content match",
+      "bytes": 53
+    },
+    {
+      "path": "auth.py",
+      "sha256": "87fe77cf58b0cf07d8dab7f12bb8b4c800dac4c46de595d327b57f39b6538fd8",
+      "score": 2,
+      "reason": "content match",
+      "bytes": 68
+    }
+  ],
+  "omitted": [
+    {
+      "path": "layout.css",
+      "reason": "low-relevance"
+    }
+  ],
+  "missing_changed": []
+}

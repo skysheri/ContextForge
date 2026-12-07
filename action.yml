@@ -1,0 +1,26 @@
+name: ContextForge
+description: Check a local context review plan without exporting files or printing their contents.
+branding:
+  icon: layers
+  color: green
+inputs:
+  task:
+    description: Non-sensitive task terms used for file selection.
+    required: true
+  budget:
+    description: Maximum exact serialized byte size.
+    default: '20000'
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CONTEXTFORGE_TASK: ${{ inputs.task }}
+        CONTEXTFORGE_BUDGET: ${{ inputs.budget }}
+      run: |
+        set -eu
+        tmp=$(mktemp -d "${RUNNER_TEMP}/contextforge.XXXXXXXX")
+        trap 'rm -rf -- "$tmp"' EXIT
+        cd "$GITHUB_ACTION_PATH"
+        PYTHONNOUSERSITE=1 PYTHONPATH= python -m contextforge review "$GITHUB_WORKSPACE" --task "$CONTEXTFORGE_TASK" --budget "$CONTEXTFORGE_BUDGET" --plan "$tmp/plan.json"

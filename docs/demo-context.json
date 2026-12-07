@@ -1,0 +1,1 @@
+{"schema":1,"files":[{"path":"session.py","content":"def session_status(session):\n    return session.get(\"active\", False)\n"},{"path":"README.md","content":"Synthetic demo: authentication and session behavior.\n"},{"path":"auth.py","content":"def authentication(session):\n    return bool(session.get(\"active\"))\n"}]}
